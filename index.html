@@ -1175,7 +1175,7 @@
         </div>
 
         <p class="license-note">
-          <strong>0% Fee Direct Licensing:</strong> Pay directly via Instant UPI QR or Bank Transfer (NEFT/IMPS) with zero gateway surcharges. Once verified, your email is activated for OTP login and your private Windows bundle is delivered within 5–15 minutes.
+          <strong>Direct UPI Licensing:</strong> Pay directly via Instant UPI QR with instant confirmation. Once verified, your email is activated for OTP login and your private Windows bundle is delivered within 5–15 minutes.
         </p>
       </div>
     </section>
@@ -1211,9 +1211,9 @@
           </details>
 
           <details class="faq-item">
-            <summary>4. How fast is activation after UPI or Bank Transfer payment?</summary>
+            <summary>4. How fast is activation after UPI payment?</summary>
             <div class="faq-answer">
-              After completing your UPI or NEFT/IMPS transfer and sending your UTR reference on WhatsApp or Email, your license is typically activated in <strong>5–15 minutes</strong> along with your private installer download link.
+              After completing your UPI payment and sending your UTR reference on WhatsApp or Email, your license is typically activated in <strong>5–15 minutes</strong> along with your private installer download link.
             </div>
           </details>
         </div>
@@ -1259,7 +1259,7 @@
     </div>
   </div>
 
-  <!-- 2-Step 0%-Fee Checkout Modal (UPI QR + Bank Transfer) -->
+  <!-- 2-Step Direct UPI Checkout Modal -->
   <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Purchase CrawlCast Studio License">
     <div class="checkout-box">
       <button class="modal-close" id="closeCheckoutBtn" type="button" aria-label="Close checkout">✕</button>
@@ -1267,7 +1267,7 @@
 
       <div class="step-indicator">
         <span class="step-chip active" id="step1Chip">1. Buyer Details</span>
-        <span class="step-chip" id="step2Chip">2. 0%-Fee Payment &amp; Confirm</span>
+        <span class="step-chip" id="step2Chip">2. Pay via UPI</span>
       </div>
 
       <!-- STEP 1: Buyer Details -->
@@ -1291,24 +1291,18 @@
           </label>
           <div class="checkout-error" id="step1Error"></div>
           <div class="checkout-actions">
-            <button class="btn btn-primary" type="submit" style="flex:1;">Continue to Payment (₹0 Fee) →</button>
+            <button class="btn btn-primary" id="step1SubmitBtn" type="submit" style="flex:1;">Proceed to Pay ₹50,000 →</button>
           </div>
         </form>
       </div>
 
-      <!-- STEP 2: Dual Payment Tabs (Instant UPI QR & Bank Transfer) -->
+      <!-- STEP 2: Instant UPI QR -->
       <div id="checkoutStep2" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">Pay ₹<span id="payAmountText">50,000</span> (0% Fee)</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">Pay ₹<span id="payAmountText">50,000</span> via UPI</h3>
           <button class="icon-btn" id="backToStep1Btn" type="button" style="color:var(--accent); background:rgba(37,99,235,0.08); border-color:rgba(37,99,235,0.22);">← Edit Details</button>
         </div>
 
-        <div class="pay-tabs">
-          <button class="pay-tab active" id="tabUpiBtn" type="button">Instant UPI QR</button>
-          <button class="pay-tab" id="tabBankBtn" type="button">Bank Transfer (NEFT/IMPS)</button>
-        </div>
-
-        <!-- Tab A: Instant UPI QR -->
         <div id="tabUpiPanel" class="qr-card">
           <div class="qr-frame">
             <canvas id="upiQrCanvas" width="190" height="190"></canvas>
@@ -1320,32 +1314,17 @@
             <button class="btn btn-glass btn-sm" type="button" id="downloadQrBtn">⬇ Download QR Image</button>
             <a class="btn btn-primary btn-sm" id="openUpiAppLink" href="#">Open UPI App</a>
             <button class="btn btn-glass btn-sm" type="button" id="copyUpiIdBtn">Copy UPI ID</button>
-            <button class="btn btn-glass btn-sm" type="button" id="copyUpiNumBtn" style="display:none;">Copy UPI Number</button>
+            <button class="btn btn-glass btn-sm" type="button" id="copyUpiNumBtn">Copy UPI Number</button>
           </div>
           <div class="upi-note">
-            <strong>Tip for ₹8k–₹50k orders:</strong> If your UPI app caps P2P transfers or <code>upi://</code> links above ₹2,000 / ₹5,000, click <strong>Download QR Image</strong> and import it inside GPay/PhonePe, or switch to the <strong>Bank Transfer (NEFT/IMPS)</strong> tab.
-          </div>
-        </div>
-
-        <!-- Tab B: Bank Transfer NEFT / IMPS -->
-        <div id="tabBankPanel" class="bank-card" style="display:none;">
-          <div style="font-size:13px; color:var(--muted);">Ideal for ₹28,000 Yearly &amp; ₹50,000 Lifetime orders with zero transfer caps:</div>
-          <div class="bank-row"><span>Account Holder</span><strong id="bankHolderVal">Pranav Goyal</strong></div>
-          <div class="bank-row"><span>Bank Name</span><strong id="bankNameVal">ICICI Bank</strong></div>
-          <div class="bank-row">
-            <span>Account No: <strong id="bankAccVal">ADD_ACCOUNT_NO</strong></span>
-            <button class="btn btn-glass btn-sm" type="button" id="copyBankAccBtn">Copy</button>
-          </div>
-          <div class="bank-row">
-            <span>IFSC Code: <strong id="bankIfscVal">ADD_IFSC</strong></span>
-            <button class="btn btn-glass btn-sm" type="button" id="copyBankIfscBtn">Copy</button>
+            <strong>Need NEFT/IMPS invoice or corporate bank details?</strong> Message us on WhatsApp. If your UPI app caps direct <code>upi://</code> links on larger amounts, click <strong>Download QR Image</strong> and import it inside GPay, PhonePe, or Paytm.
           </div>
         </div>
 
         <!-- Post-Payment Confirmation Bar -->
         <div class="confirm-bar">
           <label class="utr-label">
-            UPI Transaction ID / Bank UTR Reference *
+            UPI Transaction ID / UTR Reference *
             <input class="utr-input" type="text" id="utrInput" placeholder="e.g. 436512345678 (12-digit UTR)" />
           </label>
           <div class="checkout-status" id="checkoutStatus"></div>
@@ -1360,19 +1339,13 @@
 
   <script>
     // =====================================================================
-    // CONFIGURABLE PAYMENT & CONTACT CONSTANTS
+    // PAYMENT & CONTACT CONSTANTS
     // =====================================================================
     const UPI_ID = "pranav.goyal129-2@okicici";
     const PAYEE_NAME = "Pranav Goyal";
-    const UPI_NUMBER = "";       // Paste 10-digit mobile/UPI number here (optional)
-    const WHATSAPP_NUMBER = "";  // Paste 91XXXXXXXXXX here (e.g. "919876543210")
+    const UPI_NUMBER = "+91 9217675299";
+    const WHATSAPP_NUMBER = "919217675299";
     const SUPPORT_EMAIL = "pranav.goyal129@gmail.com";
-    const BANK_DETAILS = {
-      holder: "Pranav Goyal",
-      bank: "ICICI Bank",
-      accountNo: "ADD_ACCOUNT_NO",
-      ifsc: "ADD_IFSC",
-    };
 
     const PLANS = {
       monthly:  { code: "MONTHLY",  name: "Monthly Pro",     priceLabel: "₹8,000 / month",   amount: 8000 },
@@ -1385,29 +1358,19 @@
     // Checkout Modal Elements & State
     const checkoutModal = document.getElementById("checkoutModal");
     const checkoutPlanBadge = document.getElementById("checkoutPlanBadge");
+    const step1SubmitBtn = document.getElementById("step1SubmitBtn");
     const step1Chip = document.getElementById("step1Chip");
     const step2Chip = document.getElementById("step2Chip");
     const step1Div = document.getElementById("checkoutStep1");
     const step2Div = document.getElementById("checkoutStep2");
     const step1Error = document.getElementById("step1Error");
     const checkoutStatus = document.getElementById("checkoutStatus");
-    const tabUpiBtn = document.getElementById("tabUpiBtn");
-    const tabBankBtn = document.getElementById("tabBankBtn");
-    const tabUpiPanel = document.getElementById("tabUpiPanel");
-    const tabBankPanel = document.getElementById("tabBankPanel");
     let activePlanKey = "lifetime";
 
-    // Populate Bank & UPI constants
     document.getElementById("upiIdDisplay").textContent = UPI_ID;
-    document.getElementById("bankHolderVal").textContent = BANK_DETAILS.holder;
-    document.getElementById("bankNameVal").textContent = BANK_DETAILS.bank;
-    document.getElementById("bankAccVal").textContent = BANK_DETAILS.accountNo;
-    document.getElementById("bankIfscVal").textContent = BANK_DETAILS.ifsc;
-    if (UPI_NUMBER) {
-      const btn = document.getElementById("copyUpiNumBtn");
-      btn.style.display = "inline-flex";
-      btn.addEventListener("click", () => copyText(UPI_NUMBER, "✓ UPI Number copied!"));
-    }
+    document.getElementById("copyUpiNumBtn").addEventListener("click", () =>
+      copyText(UPI_NUMBER, `✓ Copied UPI Number: ${UPI_NUMBER}`)
+    );
 
     async function copyText(text, successMsg) {
       try {
@@ -1424,14 +1387,6 @@
       step2Div.style.display = isStep2 ? "block" : "none";
       step1Chip.classList.toggle("active", !isStep2);
       step2Chip.classList.toggle("active", isStep2);
-    }
-
-    function switchPayTab(tab) {
-      const isUpi = tab === "upi";
-      tabUpiBtn.classList.toggle("active", isUpi);
-      tabBankBtn.classList.toggle("active", !isUpi);
-      tabUpiPanel.style.display = isUpi ? "grid" : "none";
-      tabBankPanel.style.display = isUpi ? "none" : "grid";
     }
 
     function renderUpiQr() {
@@ -1460,10 +1415,10 @@
       activePlanKey = planKey;
       const p = PLANS[planKey] || PLANS.lifetime;
       checkoutPlanBadge.textContent = `${p.name} • ${p.priceLabel}`;
+      step1SubmitBtn.textContent = `Proceed to Pay ₹${p.amount.toLocaleString("en-IN")} →`;
       step1Error.textContent = "";
       checkoutStatus.textContent = "";
       showCheckoutStep(1);
-      switchPayTab("upi");
       checkoutModal.classList.add("open");
       document.getElementById("buyerName").focus();
     }
@@ -1480,8 +1435,6 @@
     document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckoutModal);
     checkoutModal.addEventListener("click", (e) => { if (e.target === checkoutModal) closeCheckoutModal(); });
     document.getElementById("backToStep1Btn").addEventListener("click", () => showCheckoutStep(1));
-    tabUpiBtn.addEventListener("click", () => switchPayTab("upi"));
-    tabBankBtn.addEventListener("click", () => switchPayTab("bank"));
 
     document.getElementById("step1Form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1507,17 +1460,11 @@
       link.download = `CrawlCast-${p.code}-UPI-QR.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
-      checkoutStatus.textContent = "✓ QR image saved — import it in GPay/PhonePe/Paytm.";
+      checkoutStatus.textContent = "✓ QR image saved — import it in GPay, PhonePe, or Paytm.";
     });
 
     document.getElementById("copyUpiIdBtn").addEventListener("click", () =>
       copyText(UPI_ID, `✓ Copied UPI ID: ${UPI_ID}`)
-    );
-    document.getElementById("copyBankAccBtn").addEventListener("click", () =>
-      copyText(BANK_DETAILS.accountNo, "✓ Account Number copied!")
-    );
-    document.getElementById("copyBankIfscBtn").addEventListener("click", () =>
-      copyText(BANK_DETAILS.ifsc, "✓ IFSC Code copied!")
     );
 
     function buildConfirmationMessage() {
@@ -1527,7 +1474,7 @@
       const company = document.getElementById("buyerCompany").value.trim() || "Individual / Studio";
       const utr = document.getElementById("utrInput").value.trim() || "(Attach screenshot)";
       return (
-        `Hi Pranav, I have completed payment for CrawlCast Studio.\n` +
+        `Hi Pranav, I have completed UPI payment for CrawlCast Studio.\n` +
         `• Plan: ${p.name} (${p.priceLabel})\n` +
         `• Buyer Name: ${name}\n` +
         `• Activation Email (OTP): ${email}\n` +
@@ -1536,17 +1483,11 @@
       );
     }
 
-    document.getElementById("confirmWhatsappBtn").addEventListener("click", async () => {
+    document.getElementById("confirmWhatsappBtn").addEventListener("click", () => {
       const msg = buildConfirmationMessage();
-      if (WHATSAPP_NUMBER) {
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-        checkoutStatus.textContent = "✓ Opening WhatsApp with your payment confirmation…";
-      } else {
-        await copyText(msg, "✓ Payment details copied! Opening Email fallback (or set WHATSAPP_NUMBER)…");
-        const p = PLANS[activePlanKey] || PLANS.lifetime;
-        window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("CrawlCast Studio Payment Proof — " + p.name)}&body=${encodeURIComponent(msg)}`;
-      }
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      checkoutStatus.textContent = "✓ Opening WhatsApp with your payment confirmation…";
     });
 
     document.getElementById("confirmEmailBtn").addEventListener("click", () => {
