@@ -11,8 +11,7 @@
 
 <p align="center">
   <a href="./index.html">Product Showcase</a> ·
-  <a href="./privacy.html">Privacy Policy</a> ·
-  <a href="https://drive.google.com/file/d/1u9GuCnuSwHr18VHXilYzuNY-mh2ftKho/view?usp=sharing">Watch 40s Showcase Film</a>
+  <a href="./privacy.html">Privacy Policy</a>
 </p>
 
 ---
