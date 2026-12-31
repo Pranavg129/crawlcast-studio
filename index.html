@@ -681,12 +681,89 @@
       background: #000;
     }
 
-    .modal-video-wrap video,
-    .modal-video-wrap iframe {
+    .modal-video-wrap video {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    /* Frosted-Glass Checkout Modal */
+    .checkout-box {
+      position: relative;
+      width: min(500px, 95vw);
+      border-radius: 24px;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 32px 80px rgba(15, 23, 42, 0.35);
+      color: var(--ink);
+    }
+
+    .checkout-box .modal-close {
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--ink);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .checkout-plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 99, 235, 0.10);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .checkout-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .checkout-form label {
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .checkout-form input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .checkout-form input:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.35);
+      border-color: var(--accent);
+    }
+
+    .checkout-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .checkout-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      min-height: 18px;
     }
 
     @media (max-width: 900px) {
@@ -866,7 +943,7 @@
           <article class="glass-card pricing-card">
             <div class="tier-name">Monthly Pro</div>
             <div class="tier-desc">Flexible access for short campaigns &amp; seasonal shoots.</div>
-            <div class="price">₹1,499<span> / month</span></div>
+            <div class="price">₹8,000<span> / month</span></div>
             <ul class="tier-list">
               <li>1 Windows workstation license</li>
               <li>Unlimited batch Excel rows</li>
@@ -877,25 +954,25 @@
             <a class="btn btn-glass" data-plan="monthly" href="#pricing">Get Monthly Pro</a>
           </article>
 
-          <article class="glass-card pricing-card featured">
-            <span class="pop-badge">Best Value</span>
+          <article class="glass-card pricing-card">
             <div class="tier-name">Yearly Pro</div>
             <div class="tier-desc">Built for active production teams delivering every week.</div>
-            <div class="price">₹9,999<span> / year</span></div>
+            <div class="price">₹28,000<span> / year</span></div>
             <ul class="tier-list">
               <li>Everything in Monthly Pro</li>
-              <li>Save over 44% compared to monthly</li>
+              <li>Save over 70% compared to monthly</li>
               <li>Priority feature updates &amp; support</li>
               <li>Free workstation transfer on request</li>
               <li>All future crawl &amp; overlay presets</li>
             </ul>
-            <a class="btn btn-primary" data-plan="yearly" href="#pricing">Get Yearly Pro</a>
+            <a class="btn btn-glass" data-plan="yearly" href="#pricing">Get Yearly Pro</a>
           </article>
 
-          <article class="glass-card pricing-card">
+          <article class="glass-card pricing-card featured">
+            <span class="pop-badge">Best Value</span>
             <div class="tier-name">Lifetime Studio</div>
             <div class="tier-desc">One-time payment. Permanent commercial ownership.</div>
-            <div class="price">₹19,999<span> one-time</span></div>
+            <div class="price">₹50,000<span> one-time</span></div>
             <ul class="tier-list">
               <li>Lifetime license for 1 workstation</li>
               <li>No recurring renewal fees ever</li>
@@ -903,7 +980,7 @@
               <li>Priority device transfers anytime</li>
               <li>Full future v1.x &amp; studio upgrades</li>
             </ul>
-            <a class="btn btn-glass" data-plan="lifetime" href="#pricing">Get Lifetime Studio</a>
+            <a class="btn btn-primary" data-plan="lifetime" href="#pricing">Get Lifetime Studio</a>
           </article>
         </div>
 
@@ -940,7 +1017,7 @@
     </div>
   </div>
 
-  <!-- Fullscreen Video Showcase Modal (local MP4 or embedded hosted film) -->
+  <!-- Fullscreen Video Showcase Modal (100% self-hosted MP4) -->
   <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-label="Video Showcase">
     <div class="modal-box">
       <button class="modal-close" id="closeVideoModalBtn" type="button" aria-label="Close video">✕</button>
@@ -952,40 +1029,116 @@
     </div>
   </div>
 
+  <!-- License Purchase & Instant Activation Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Purchase CrawlCast Studio License">
+    <div class="checkout-box">
+      <button class="modal-close" id="closeCheckoutBtn" type="button" aria-label="Close checkout">✕</button>
+      <div class="checkout-plan-pill" id="checkoutPlanBadge">Lifetime Studio • ₹50,000 one-time</div>
+      <h3 style="font-size:22px; font-weight:800; letter-spacing:-0.02em; margin-bottom:6px;">Complete Your License Order</h3>
+      <p style="font-size:13px; color:var(--muted);">
+        Enter the email address you want activated for CrawlCast Studio. Your OTP license &amp; private Windows installer link are delivered right after payment confirmation.
+      </p>
+      <form class="checkout-form" id="checkoutForm">
+        <label>
+          Full Name
+          <input type="text" id="buyerName" required placeholder="e.g. Rohan Sharma" />
+        </label>
+        <label>
+          Activation Email (receives OTP &amp; installer)
+          <input type="email" id="buyerEmail" required placeholder="you@company.com" />
+        </label>
+        <label>
+          Studio / Organization Name (optional)
+          <input type="text" id="buyerCompany" placeholder="Apex Media Studio" />
+        </label>
+        <div class="checkout-status" id="checkoutStatus"></div>
+        <div class="checkout-actions">
+          <button class="btn btn-primary" type="submit" style="flex:1;">Proceed &amp; Request License</button>
+          <button class="btn btn-glass" type="button" id="copyOrderBtn">Copy Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =====================================================================
-    // CUSTOMIZE YOUR CHECKOUT LINKS HERE (Razorpay / Stripe / Gumroad URLs)
+    // OPTIONAL DIRECT RAZORPAY / GUMROAD LINKS (or leave empty for built-in modal)
     // =====================================================================
-    const CHECKOUT_LINKS = {
-      monthly:  "https://rzp.io/l/REPLACE_WITH_MONTHLY_LINK",
-      yearly:   "https://rzp.io/l/REPLACE_WITH_YEARLY_LINK",
-      lifetime: "https://rzp.io/l/REPLACE_WITH_LIFETIME_LINK",
+    const SELLER_EMAIL = "pranav.goyal129@gmail.com";
+    const PLANS = {
+      monthly:  { name: "Monthly Pro",     price: "₹8,000 / month",    checkoutUrl: "" },
+      yearly:   { name: "Yearly Pro",      price: "₹28,000 / year",    checkoutUrl: "" },
+      lifetime: { name: "Lifetime Studio", price: "₹50,000 one-time",  checkoutUrl: "" },
     };
 
-    // Hosted showcase video preview endpoint (embedded only inside modal, not bare text link)
-    const HOSTED_SHOWCASE_EMBED =
-      "https://drive.google.com/file/d/1u9GuCnuSwHr18VHXilYzuNY-mh2ftKho/preview";
+    // Checkout Modal Logic
+    const checkoutModal = document.getElementById("checkoutModal");
+    const checkoutPlanBadge = document.getElementById("checkoutPlanBadge");
+    const checkoutStatus = document.getElementById("checkoutStatus");
+    let activePlanKey = "lifetime";
 
-    // Wire pricing buttons cleanly
+    function openCheckoutModal(planKey) {
+      activePlanKey = planKey;
+      const p = PLANS[planKey] || PLANS.lifetime;
+      if (p.checkoutUrl) {
+        window.open(p.checkoutUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+      checkoutPlanBadge.textContent = `${p.name} • ${p.price}`;
+      checkoutStatus.textContent = "";
+      checkoutModal.classList.add("open");
+      document.getElementById("buyerName").focus();
+    }
+
+    function closeCheckoutModal() { checkoutModal.classList.remove("open"); }
+
     document.querySelectorAll("[data-plan]").forEach((btn) => {
-      const plan = btn.getAttribute("data-plan");
-      const url = CHECKOUT_LINKS[plan];
-      if (url && !url.includes("REPLACE_WITH")) {
-        btn.setAttribute("href", url);
-        btn.setAttribute("target", "_blank");
-        btn.setAttribute("rel", "noopener noreferrer");
-      } else {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          alert(
-            `Checkout link for "${plan.toUpperCase()}" isn't configured yet.\n\n` +
-            `Open commercial_launch/website/index.html and paste your Razorpay / Gumroad link into CHECKOUT_LINKS.${plan}.`
-          );
-        });
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openCheckoutModal(btn.getAttribute("data-plan"));
+      });
+    });
+
+    document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckoutModal);
+    checkoutModal.addEventListener("click", (e) => { if (e.target === checkoutModal) closeCheckoutModal(); });
+
+    function buildOrderSummary() {
+      const p = PLANS[activePlanKey] || PLANS.lifetime;
+      const name = document.getElementById("buyerName").value.trim() || "(Not provided)";
+      const email = document.getElementById("buyerEmail").value.trim() || "(Not provided)";
+      const company = document.getElementById("buyerCompany").value.trim() || "Individual / Studio";
+      return (
+        `CrawlCast Studio License Order\n` +
+        `Plan: ${p.name} (${p.price})\n` +
+        `Name: ${name}\n` +
+        `Activation Email: ${email}\n` +
+        `Organization: ${company}\n`
+      );
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p = PLANS[activePlanKey] || PLANS.lifetime;
+      const summary = buildOrderSummary();
+      const subject = encodeURIComponent(`CrawlCast Studio License Order — ${p.name} (${p.price})`);
+      const body = encodeURIComponent(
+        summary + "\nPlease send the payment link / invoice and activate my email for CrawlCast Studio."
+      );
+      checkoutStatus.textContent = "Opening your email client with your order details…";
+      window.location.href = `mailto:${SELLER_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      const summary = buildOrderSummary() + `Send to: ${SELLER_EMAIL}`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        checkoutStatus.textContent = `✓ Order details copied! Send to ${SELLER_EMAIL} for instant activation.`;
+      } catch {
+        checkoutStatus.textContent = `Please email your order to ${SELLER_EMAIL}.`;
       }
     });
 
-    // Hero local MP4 player + graceful fallback to hosted showcase film
+    // Hero self-hosted MP4 player
     const heroVideo = document.getElementById("heroVideo");
     const heroControls = document.getElementById("heroVideoControls");
     const videoFallback = document.getElementById("videoFallback");
@@ -1010,7 +1163,7 @@
     heroVideo.addEventListener("error", activateFallback);
     setTimeout(() => {
       if (!localVideoReady && heroVideo.readyState < 2) activateFallback();
-    }, 1800);
+    }, 3500);
 
     togglePlayBtn.addEventListener("click", () => {
       if (heroVideo.paused) {
@@ -1027,27 +1180,19 @@
       toggleMuteBtn.textContent = heroVideo.muted ? "🔇 Unmute" : "🔊 Mute";
     });
 
-    // Fullscreen Video Modal
+    // Fullscreen Self-Hosted Video Modal
     const videoModal = document.getElementById("videoModal");
     const modalVideoWrap = document.getElementById("modalVideoWrap");
 
-    function openVideoModal(preferHosted = false) {
+    function openVideoModal() {
       modalVideoWrap.innerHTML = "";
-      if (!preferHosted && localVideoReady) {
-        heroVideo.pause();
-        const v = document.createElement("video");
-        v.src = "assets/demo_showcase.mp4";
-        v.controls = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        modalVideoWrap.appendChild(v);
-      } else {
-        const iframe = document.createElement("iframe");
-        iframe.src = HOSTED_SHOWCASE_EMBED;
-        iframe.allow = "autoplay; fullscreen";
-        iframe.allowFullscreen = true;
-        modalVideoWrap.appendChild(iframe);
-      }
+      heroVideo.pause();
+      const v = document.createElement("video");
+      v.src = "assets/demo_showcase.mp4";
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      modalVideoWrap.appendChild(v);
       videoModal.classList.add("open");
     }
 
@@ -1060,10 +1205,10 @@
       }
     }
 
-    document.getElementById("openFullscreenVideoBtn").addEventListener("click", () => openVideoModal(false));
-    document.getElementById("openHostedFilmBtn").addEventListener("click", () => openVideoModal(!localVideoReady));
-    document.getElementById("fallbackPlayBtn").addEventListener("click", () => openVideoModal(true));
-    document.getElementById("fallbackWatchBtn").addEventListener("click", () => openVideoModal(true));
+    document.getElementById("openFullscreenVideoBtn").addEventListener("click", openVideoModal);
+    document.getElementById("openHostedFilmBtn").addEventListener("click", openVideoModal);
+    document.getElementById("fallbackPlayBtn").addEventListener("click", openVideoModal);
+    document.getElementById("fallbackWatchBtn").addEventListener("click", openVideoModal);
     document.getElementById("closeVideoModalBtn").addEventListener("click", closeVideoModal);
     videoModal.addEventListener("click", (e) => { if (e.target === videoModal) closeVideoModal(); });
 
@@ -1102,7 +1247,7 @@
     lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) closeLightbox(); });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeLightbox(); closeVideoModal(); }
+      if (e.key === "Escape") { closeLightbox(); closeVideoModal(); closeCheckoutModal(); }
       if (lightboxModal.classList.contains("open")) {
         if (e.key === "ArrowRight") showShot(currentShot + 1);
         if (e.key === "ArrowLeft") showShot(currentShot - 1);
