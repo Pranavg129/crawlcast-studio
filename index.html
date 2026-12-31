@@ -6,6 +6,7 @@
   <title>CrawlCast Studio — Broadcast-Grade Batch Video Crawl &amp; Delivery Suite</title>
   <meta name="description" content="CrawlCast Studio by Pranav Goyal: Visually lossless batch video crawl designer, smart Excel batching, and automated Google Drive & Gmail delivery for Windows." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg-a: #f7f9fd;
@@ -688,13 +689,15 @@
       display: block;
     }
 
-    /* Frosted-Glass Checkout Modal */
+    /* Frosted-Glass 2-Step Checkout Modal */
     .checkout-box {
       position: relative;
-      width: min(500px, 95vw);
+      width: min(560px, 95vw);
+      max-height: 92vh;
+      overflow-y: auto;
       border-radius: 24px;
-      padding: 28px;
-      background: rgba(255, 255, 255, 0.94);
+      padding: 26px;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
       border: 1px solid rgba(255, 255, 255, 0.98);
@@ -719,16 +722,37 @@
       padding: 5px 13px;
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .step-indicator {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--subtle);
+    }
+
+    .step-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+    }
+
+    .step-chip.active {
+      background: rgba(37, 99, 235, 0.14);
+      color: #1d4ed8;
     }
 
     .checkout-form {
       display: grid;
-      gap: 12px;
-      margin-top: 14px;
+      gap: 11px;
+      margin-top: 10px;
     }
 
-    .checkout-form label {
+    .checkout-form label,
+    .utr-label {
       display: grid;
       gap: 5px;
       font-size: 12px;
@@ -736,7 +760,8 @@
       color: var(--muted);
     }
 
-    .checkout-form input {
+    .checkout-form input,
+    .utr-input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -747,23 +772,188 @@
       font-family: inherit;
     }
 
-    .checkout-form input:focus {
+    .checkout-form input:focus,
+    .utr-input:focus {
       outline: 2px solid rgba(37, 99, 235, 0.35);
       border-color: var(--accent);
+    }
+
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(241, 245, 249, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pay-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pay-tab.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .qr-card {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .qr-frame {
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .upi-note {
+      font-size: 12px;
+      color: var(--subtle);
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.30);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .bank-card {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      font-size: 13px;
+    }
+
+    .bank-row strong { font-family: "Cascadia Mono", Consolas, monospace; color: var(--ink); }
+
+    .confirm-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.36);
     }
 
     .checkout-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     .checkout-status {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
       color: var(--emerald);
       min-height: 18px;
+    }
+
+    .checkout-error {
+      font-size: 12px;
+      font-weight: 650;
+      color: #dc2626;
+      min-height: 16px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 740;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 22px 18px;
+      color: var(--muted);
+      font-size: 14px;
     }
 
     @media (max-width: 900px) {
@@ -848,8 +1038,8 @@
             <div class="shot-thumb" data-lightbox-idx="0" role="button" tabindex="0" aria-label="Zoom Broadcast Crawl Designer screenshot">
               <img src="assets/ui_studio.png" alt="Broadcast Crawl Designer Workspace" onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');" />
               <div class="shot-placeholder">
-                <strong>1. Broadcast Crawl Designer</strong>
-                <span>Drop assets/ui_studio.png here</span>
+                <strong>Studio &amp; Canvas Designer</strong>
+                <span>Interactive WYSIWYG crawl bar, crop &amp; CRF 15 preview</span>
               </div>
               <span class="zoom-chip">Click to zoom</span>
             </div>
@@ -863,8 +1053,8 @@
             <div class="shot-thumb" data-lightbox-idx="1" role="button" tabindex="0" aria-label="Zoom Smart Excel Batching screenshot">
               <img src="assets/ui_datagrid.png" alt="Smart Excel Batching Workspace" onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');" />
               <div class="shot-placeholder">
-                <strong>2. Smart Excel Batching</strong>
-                <span>Drop assets/ui_datagrid.png here</span>
+                <strong>Smart Excel Batching</strong>
+                <span>Unlimited rows, validation &amp; live crawl formulas</span>
               </div>
               <span class="zoom-chip">Click to zoom</span>
             </div>
@@ -878,8 +1068,8 @@
             <div class="shot-thumb" data-lightbox-idx="2" role="button" tabindex="0" aria-label="Zoom Zero-Miss Drive & Gmail Dispatch screenshot">
               <img src="assets/ui_dispatch.png" alt="Zero-Miss Drive & Gmail Dispatch Workspace" onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');" />
               <div class="shot-placeholder">
-                <strong>3. Zero-Miss Drive &amp; Gmail Dispatch</strong>
-                <span>Drop assets/ui_dispatch.png here</span>
+                <strong>Zero-Miss Drive &amp; Gmail Dispatch</strong>
+                <span>Automated Drive uploads &amp; verified Gmail delivery</span>
               </div>
               <span class="zoom-chip">Click to zoom</span>
             </div>
@@ -985,8 +1175,48 @@
         </div>
 
         <p class="license-note">
-          <strong>Private Distribution:</strong> CrawlCast Studio is licensed commercial software. No public executable downloads are exposed on this website. After checkout, your authorized email is activated automatically and your private download link is sent directly to your inbox.
+          <strong>0% Fee Direct Licensing:</strong> Pay directly via Instant UPI QR or Bank Transfer (NEFT/IMPS) with zero gateway surcharges. Once verified, your email is activated for OTP login and your private Windows bundle is delivered within 5–15 minutes.
         </p>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2>Everything you need to know before ordering.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>1. Does CrawlCast Studio work on Windows 10 &amp; 11 without extra setup?</summary>
+            <div class="faq-answer">
+              Yes. CrawlCast Studio ships as a self-contained Windows bundle with FFmpeg &amp; FFprobe pre-packaged inside—no Python installation, codec packs, or command-line setup required.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>2. How does the 1-Workstation Email OTP lock and PC transfer work?</summary>
+            <div class="faq-answer">
+              When you first sign in, CrawlCast Studio sends a one-time passcode (OTP) to your authorized email and locks the license to that workstation (with a 48-hour offline grace period). Need to move to a new PC? Contact Pranav Goyal for a free hardware reset.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>3. Are my videos, Excel sheets, or Google credentials ever uploaded to your servers?</summary>
+            <div class="faq-answer">
+              Never. 100% of video rendering and Excel processing happens locally on your PC. Google OAuth uses strictly scoped <code>drive.file</code> and <code>gmail.send</code> permissions directly between your computer and Google, with tokens saved only on your machine.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>4. How fast is activation after UPI or Bank Transfer payment?</summary>
+            <div class="faq-answer">
+              After completing your UPI or NEFT/IMPS transfer and sending your UTR reference on WhatsApp or Email, your license is typically activated in <strong>5–15 minutes</strong> along with your private installer download link.
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </main>
@@ -1029,63 +1259,211 @@
     </div>
   </div>
 
-  <!-- License Purchase & Instant Activation Modal -->
+  <!-- 2-Step 0%-Fee Checkout Modal (UPI QR + Bank Transfer) -->
   <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Purchase CrawlCast Studio License">
     <div class="checkout-box">
       <button class="modal-close" id="closeCheckoutBtn" type="button" aria-label="Close checkout">✕</button>
       <div class="checkout-plan-pill" id="checkoutPlanBadge">Lifetime Studio • ₹50,000 one-time</div>
-      <h3 style="font-size:22px; font-weight:800; letter-spacing:-0.02em; margin-bottom:6px;">Complete Your License Order</h3>
-      <p style="font-size:13px; color:var(--muted);">
-        Enter the email address you want activated for CrawlCast Studio. Your OTP license &amp; private Windows installer link are delivered right after payment confirmation.
-      </p>
-      <form class="checkout-form" id="checkoutForm">
-        <label>
-          Full Name
-          <input type="text" id="buyerName" required placeholder="e.g. Rohan Sharma" />
-        </label>
-        <label>
-          Activation Email (receives OTP &amp; installer)
-          <input type="email" id="buyerEmail" required placeholder="you@company.com" />
-        </label>
-        <label>
-          Studio / Organization Name (optional)
-          <input type="text" id="buyerCompany" placeholder="Apex Media Studio" />
-        </label>
-        <div class="checkout-status" id="checkoutStatus"></div>
-        <div class="checkout-actions">
-          <button class="btn btn-primary" type="submit" style="flex:1;">Proceed &amp; Request License</button>
-          <button class="btn btn-glass" type="button" id="copyOrderBtn">Copy Details</button>
+
+      <div class="step-indicator">
+        <span class="step-chip active" id="step1Chip">1. Buyer Details</span>
+        <span class="step-chip" id="step2Chip">2. 0%-Fee Payment &amp; Confirm</span>
+      </div>
+
+      <!-- STEP 1: Buyer Details -->
+      <div id="checkoutStep1">
+        <h3 style="font-size:21px; font-weight:800; letter-spacing:-0.02em; margin-bottom:4px;">Enter Your Activation Details</h3>
+        <p style="font-size:13px; color:var(--muted);">
+          Your license OTP and private Windows installer will be issued to this email address.
+        </p>
+        <form class="checkout-form" id="step1Form" novalidate>
+          <label>
+            Full Name *
+            <input type="text" id="buyerName" required placeholder="e.g. Rohan Sharma" />
+          </label>
+          <label>
+            Activation Email (receives OTP &amp; installer) *
+            <input type="email" id="buyerEmail" required placeholder="you@company.com" />
+          </label>
+          <label>
+            Studio / Organization Name (optional)
+            <input type="text" id="buyerCompany" placeholder="Apex Media Studio" />
+          </label>
+          <div class="checkout-error" id="step1Error"></div>
+          <div class="checkout-actions">
+            <button class="btn btn-primary" type="submit" style="flex:1;">Continue to Payment (₹0 Fee) →</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP 2: Dual Payment Tabs (Instant UPI QR & Bank Transfer) -->
+      <div id="checkoutStep2" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h3 style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">Pay ₹<span id="payAmountText">50,000</span> (0% Fee)</h3>
+          <button class="icon-btn" id="backToStep1Btn" type="button" style="color:var(--accent); background:rgba(37,99,235,0.08); border-color:rgba(37,99,235,0.22);">← Edit Details</button>
         </div>
-      </form>
+
+        <div class="pay-tabs">
+          <button class="pay-tab active" id="tabUpiBtn" type="button">Instant UPI QR</button>
+          <button class="pay-tab" id="tabBankBtn" type="button">Bank Transfer (NEFT/IMPS)</button>
+        </div>
+
+        <!-- Tab A: Instant UPI QR -->
+        <div id="tabUpiPanel" class="qr-card">
+          <div class="qr-frame">
+            <canvas id="upiQrCanvas" width="190" height="190"></canvas>
+          </div>
+          <div style="font-size:13px; color:var(--muted);">
+            Scan with <strong>GPay, PhonePe, Paytm, or BHIM</strong> · UPI ID: <strong id="upiIdDisplay">pranav.goyal129-2@okicici</strong>
+          </div>
+          <div class="qr-actions">
+            <button class="btn btn-glass btn-sm" type="button" id="downloadQrBtn">⬇ Download QR Image</button>
+            <a class="btn btn-primary btn-sm" id="openUpiAppLink" href="#">Open UPI App</a>
+            <button class="btn btn-glass btn-sm" type="button" id="copyUpiIdBtn">Copy UPI ID</button>
+            <button class="btn btn-glass btn-sm" type="button" id="copyUpiNumBtn" style="display:none;">Copy UPI Number</button>
+          </div>
+          <div class="upi-note">
+            <strong>Tip for ₹8k–₹50k orders:</strong> If your UPI app caps P2P transfers or <code>upi://</code> links above ₹2,000 / ₹5,000, click <strong>Download QR Image</strong> and import it inside GPay/PhonePe, or switch to the <strong>Bank Transfer (NEFT/IMPS)</strong> tab.
+          </div>
+        </div>
+
+        <!-- Tab B: Bank Transfer NEFT / IMPS -->
+        <div id="tabBankPanel" class="bank-card" style="display:none;">
+          <div style="font-size:13px; color:var(--muted);">Ideal for ₹28,000 Yearly &amp; ₹50,000 Lifetime orders with zero transfer caps:</div>
+          <div class="bank-row"><span>Account Holder</span><strong id="bankHolderVal">Pranav Goyal</strong></div>
+          <div class="bank-row"><span>Bank Name</span><strong id="bankNameVal">ICICI Bank</strong></div>
+          <div class="bank-row">
+            <span>Account No: <strong id="bankAccVal">ADD_ACCOUNT_NO</strong></span>
+            <button class="btn btn-glass btn-sm" type="button" id="copyBankAccBtn">Copy</button>
+          </div>
+          <div class="bank-row">
+            <span>IFSC Code: <strong id="bankIfscVal">ADD_IFSC</strong></span>
+            <button class="btn btn-glass btn-sm" type="button" id="copyBankIfscBtn">Copy</button>
+          </div>
+        </div>
+
+        <!-- Post-Payment Confirmation Bar -->
+        <div class="confirm-bar">
+          <label class="utr-label">
+            UPI Transaction ID / Bank UTR Reference *
+            <input class="utr-input" type="text" id="utrInput" placeholder="e.g. 436512345678 (12-digit UTR)" />
+          </label>
+          <div class="checkout-status" id="checkoutStatus"></div>
+          <div class="checkout-actions">
+            <button class="btn btn-whatsapp" type="button" id="confirmWhatsappBtn" style="flex:1;">✅ Confirm Payment on WhatsApp</button>
+            <button class="btn btn-glass" type="button" id="confirmEmailBtn">Email Payment Proof</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     // =====================================================================
-    // OPTIONAL DIRECT RAZORPAY / GUMROAD LINKS (or leave empty for built-in modal)
+    // CONFIGURABLE PAYMENT & CONTACT CONSTANTS
     // =====================================================================
-    const SELLER_EMAIL = "pranav.goyal129@gmail.com";
-    const PLANS = {
-      monthly:  { name: "Monthly Pro",     price: "₹8,000 / month",    checkoutUrl: "" },
-      yearly:   { name: "Yearly Pro",      price: "₹28,000 / year",    checkoutUrl: "" },
-      lifetime: { name: "Lifetime Studio", price: "₹50,000 one-time",  checkoutUrl: "" },
+    const UPI_ID = "pranav.goyal129-2@okicici";
+    const PAYEE_NAME = "Pranav Goyal";
+    const UPI_NUMBER = "";       // Paste 10-digit mobile/UPI number here (optional)
+    const WHATSAPP_NUMBER = "";  // Paste 91XXXXXXXXXX here (e.g. "919876543210")
+    const SUPPORT_EMAIL = "pranav.goyal129@gmail.com";
+    const BANK_DETAILS = {
+      holder: "Pranav Goyal",
+      bank: "ICICI Bank",
+      accountNo: "ADD_ACCOUNT_NO",
+      ifsc: "ADD_IFSC",
     };
 
-    // Checkout Modal Logic
+    const PLANS = {
+      monthly:  { code: "MONTHLY",  name: "Monthly Pro",     priceLabel: "₹8,000 / month",   amount: 8000 },
+      yearly:   { code: "YEARLY",   name: "Yearly Pro",      priceLabel: "₹28,000 / year",   amount: 28000 },
+      lifetime: { code: "LIFETIME", name: "Lifetime Studio", priceLabel: "₹50,000 one-time", amount: 50000 },
+    };
+
+    const EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
+
+    // Checkout Modal Elements & State
     const checkoutModal = document.getElementById("checkoutModal");
     const checkoutPlanBadge = document.getElementById("checkoutPlanBadge");
+    const step1Chip = document.getElementById("step1Chip");
+    const step2Chip = document.getElementById("step2Chip");
+    const step1Div = document.getElementById("checkoutStep1");
+    const step2Div = document.getElementById("checkoutStep2");
+    const step1Error = document.getElementById("step1Error");
     const checkoutStatus = document.getElementById("checkoutStatus");
+    const tabUpiBtn = document.getElementById("tabUpiBtn");
+    const tabBankBtn = document.getElementById("tabBankBtn");
+    const tabUpiPanel = document.getElementById("tabUpiPanel");
+    const tabBankPanel = document.getElementById("tabBankPanel");
     let activePlanKey = "lifetime";
+
+    // Populate Bank & UPI constants
+    document.getElementById("upiIdDisplay").textContent = UPI_ID;
+    document.getElementById("bankHolderVal").textContent = BANK_DETAILS.holder;
+    document.getElementById("bankNameVal").textContent = BANK_DETAILS.bank;
+    document.getElementById("bankAccVal").textContent = BANK_DETAILS.accountNo;
+    document.getElementById("bankIfscVal").textContent = BANK_DETAILS.ifsc;
+    if (UPI_NUMBER) {
+      const btn = document.getElementById("copyUpiNumBtn");
+      btn.style.display = "inline-flex";
+      btn.addEventListener("click", () => copyText(UPI_NUMBER, "✓ UPI Number copied!"));
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        checkoutStatus.textContent = successMsg;
+      } catch {
+        checkoutStatus.textContent = `Copy manually: ${text}`;
+      }
+    }
+
+    function showCheckoutStep(step) {
+      const isStep2 = step === 2;
+      step1Div.style.display = isStep2 ? "none" : "block";
+      step2Div.style.display = isStep2 ? "block" : "none";
+      step1Chip.classList.toggle("active", !isStep2);
+      step2Chip.classList.toggle("active", isStep2);
+    }
+
+    function switchPayTab(tab) {
+      const isUpi = tab === "upi";
+      tabUpiBtn.classList.toggle("active", isUpi);
+      tabBankBtn.classList.toggle("active", !isUpi);
+      tabUpiPanel.style.display = isUpi ? "grid" : "none";
+      tabBankPanel.style.display = isUpi ? "none" : "grid";
+    }
+
+    function renderUpiQr() {
+      const p = PLANS[activePlanKey] || PLANS.lifetime;
+      const upiUri =
+        `upi://pay?pa=${encodeURIComponent(UPI_ID)}` +
+        `&pn=${encodeURIComponent(PAYEE_NAME)}` +
+        `&am=${p.amount}&cu=INR&tn=${encodeURIComponent("CrawlCast-" + p.code)}`;
+      document.getElementById("payAmountText").textContent = p.amount.toLocaleString("en-IN");
+      document.getElementById("openUpiAppLink").setAttribute("href", upiUri);
+
+      const canvas = document.getElementById("upiQrCanvas");
+      if (window.QRious) {
+        new window.QRious({
+          element: canvas,
+          value: upiUri,
+          size: 190,
+          level: "M",
+          background: "#ffffff",
+          foreground: "#0f172a",
+        });
+      }
+    }
 
     function openCheckoutModal(planKey) {
       activePlanKey = planKey;
       const p = PLANS[planKey] || PLANS.lifetime;
-      if (p.checkoutUrl) {
-        window.open(p.checkoutUrl, "_blank", "noopener,noreferrer");
-        return;
-      }
-      checkoutPlanBadge.textContent = `${p.name} • ${p.price}`;
+      checkoutPlanBadge.textContent = `${p.name} • ${p.priceLabel}`;
+      step1Error.textContent = "";
       checkoutStatus.textContent = "";
+      showCheckoutStep(1);
+      switchPayTab("upi");
       checkoutModal.classList.add("open");
       document.getElementById("buyerName").focus();
     }
@@ -1101,41 +1479,81 @@
 
     document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckoutModal);
     checkoutModal.addEventListener("click", (e) => { if (e.target === checkoutModal) closeCheckoutModal(); });
+    document.getElementById("backToStep1Btn").addEventListener("click", () => showCheckoutStep(1));
+    tabUpiBtn.addEventListener("click", () => switchPayTab("upi"));
+    tabBankBtn.addEventListener("click", () => switchPayTab("bank"));
 
-    function buildOrderSummary() {
+    document.getElementById("step1Form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("buyerName").value.trim();
+      const email = document.getElementById("buyerEmail").value.trim();
+      if (!name) {
+        step1Error.textContent = "Please enter your full name.";
+        return;
+      }
+      if (!EMAIL_RE.test(email)) {
+        step1Error.textContent = "Please enter a valid activation email address.";
+        return;
+      }
+      step1Error.textContent = "";
+      renderUpiQr();
+      showCheckoutStep(2);
+    });
+
+    document.getElementById("downloadQrBtn").addEventListener("click", () => {
       const p = PLANS[activePlanKey] || PLANS.lifetime;
-      const name = document.getElementById("buyerName").value.trim() || "(Not provided)";
-      const email = document.getElementById("buyerEmail").value.trim() || "(Not provided)";
+      const canvas = document.getElementById("upiQrCanvas");
+      const link = document.createElement("a");
+      link.download = `CrawlCast-${p.code}-UPI-QR.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      checkoutStatus.textContent = "✓ QR image saved — import it in GPay/PhonePe/Paytm.";
+    });
+
+    document.getElementById("copyUpiIdBtn").addEventListener("click", () =>
+      copyText(UPI_ID, `✓ Copied UPI ID: ${UPI_ID}`)
+    );
+    document.getElementById("copyBankAccBtn").addEventListener("click", () =>
+      copyText(BANK_DETAILS.accountNo, "✓ Account Number copied!")
+    );
+    document.getElementById("copyBankIfscBtn").addEventListener("click", () =>
+      copyText(BANK_DETAILS.ifsc, "✓ IFSC Code copied!")
+    );
+
+    function buildConfirmationMessage() {
+      const p = PLANS[activePlanKey] || PLANS.lifetime;
+      const name = document.getElementById("buyerName").value.trim();
+      const email = document.getElementById("buyerEmail").value.trim();
       const company = document.getElementById("buyerCompany").value.trim() || "Individual / Studio";
+      const utr = document.getElementById("utrInput").value.trim() || "(Attach screenshot)";
       return (
-        `CrawlCast Studio License Order\n` +
-        `Plan: ${p.name} (${p.price})\n` +
-        `Name: ${name}\n` +
-        `Activation Email: ${email}\n` +
-        `Organization: ${company}\n`
+        `Hi Pranav, I have completed payment for CrawlCast Studio.\n` +
+        `• Plan: ${p.name} (${p.priceLabel})\n` +
+        `• Buyer Name: ${name}\n` +
+        `• Activation Email (OTP): ${email}\n` +
+        `• Organization: ${company}\n` +
+        `• UTR / Transaction ID: ${utr}`
       );
     }
 
-    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const p = PLANS[activePlanKey] || PLANS.lifetime;
-      const summary = buildOrderSummary();
-      const subject = encodeURIComponent(`CrawlCast Studio License Order — ${p.name} (${p.price})`);
-      const body = encodeURIComponent(
-        summary + "\nPlease send the payment link / invoice and activate my email for CrawlCast Studio."
-      );
-      checkoutStatus.textContent = "Opening your email client with your order details…";
-      window.location.href = `mailto:${SELLER_EMAIL}?subject=${subject}&body=${body}`;
+    document.getElementById("confirmWhatsappBtn").addEventListener("click", async () => {
+      const msg = buildConfirmationMessage();
+      if (WHATSAPP_NUMBER) {
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        checkoutStatus.textContent = "✓ Opening WhatsApp with your payment confirmation…";
+      } else {
+        await copyText(msg, "✓ Payment details copied! Opening Email fallback (or set WHATSAPP_NUMBER)…");
+        const p = PLANS[activePlanKey] || PLANS.lifetime;
+        window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("CrawlCast Studio Payment Proof — " + p.name)}&body=${encodeURIComponent(msg)}`;
+      }
     });
 
-    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
-      const summary = buildOrderSummary() + `Send to: ${SELLER_EMAIL}`;
-      try {
-        await navigator.clipboard.writeText(summary);
-        checkoutStatus.textContent = `✓ Order details copied! Send to ${SELLER_EMAIL} for instant activation.`;
-      } catch {
-        checkoutStatus.textContent = `Please email your order to ${SELLER_EMAIL}.`;
-      }
+    document.getElementById("confirmEmailBtn").addEventListener("click", () => {
+      const p = PLANS[activePlanKey] || PLANS.lifetime;
+      const msg = buildConfirmationMessage();
+      checkoutStatus.textContent = "Opening your email client with payment confirmation…";
+      window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("CrawlCast Studio Payment Proof — " + p.name)}&body=${encodeURIComponent(msg)}`;
     });
 
     // Hero self-hosted MP4 player
