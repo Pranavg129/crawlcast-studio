@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrawlCast Studio — Broadcast-Grade Batch Video Crawl &amp; Delivery Suite</title>
+  <meta name="description" content="CrawlCast Studio by Pranav Goyal: Visually lossless batch video crawl designer, smart Excel batching, and automated Google Drive & Gmail delivery for Windows." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg-a: #f7f9fd;
+      --bg-b: #eef3fb;
+      --bg-c: #e5edfa;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --border: rgba(255, 255, 255, 0.94);
+      --hairline: rgba(15, 23, 42, 0.08);
+      --accent: #2563eb;
+      --accent-2: #4f46e5;
+      --emerald: #047857;
+      --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.11);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 680px at 12% -6%, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(1000px 620px at 90% 8%, rgba(99, 102, 241, 0.14), transparent 58%),
+        radial-gradient(900px 580px at 50% 95%, rgba(14, 165, 233, 0.11), transparent 60%),
+        linear-gradient(145deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Sticky Frosted Navbar */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      padding: 0 12px;
+    }
+
+    .nav {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 14px;
+      border-radius: 999px;
+      padding: 11px 22px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.36);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .btn-glass:hover {
+      background: #ffffff;
+      border-color: rgba(37, 99, 235, 0.35);
+      color: var(--accent);
+    }
+
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 72px 0 36px;
+    }
+
+    .credit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 99, 235, 0.09);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 22px;
+    }
+
+    .credit-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 850;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 30px;
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      font-weight: 450;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    /* Interactive Video Showcase */
+    .showcase-shell {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1d4ed8 140%);
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-controls {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.16s ease;
+    }
+
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Graceful Showcase Film Fallback */
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background:
+        radial-gradient(600px 300px at 20% 20%, rgba(56, 189, 248, 0.28), transparent 60%),
+        radial-gradient(600px 300px at 85% 80%, rgba(99, 102, 241, 0.35), transparent 60%),
+        linear-gradient(145deg, #0b1220 0%, #16233d 100%);
+      color: #f8fafc;
+    }
+
+    .video-fallback.active { display: flex; }
+
+    .play-orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .play-orb:hover {
+      transform: scale(1.06);
+      background: rgba(37, 99, 235, 0.85);
+    }
+
+    .video-fallback h3 {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .video-fallback p {
+      max-width: 480px;
+      color: rgba(226, 232, 240, 0.84);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -0.03em;
+      font-weight: 820;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Glass Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Screenshot Gallery */
+    .shot-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .shot-thumb:hover img { transform: scale(1.03); }
+
+    .shot-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background:
+        radial-gradient(280px 160px at 15% 15%, rgba(37, 99, 235, 0.14), transparent 65%),
+        linear-gradient(145deg, #f8fafc 0%, #e8effa 100%);
+      color: var(--muted);
+    }
+
+    .shot-placeholder.active { display: flex; }
+
+    .shot-placeholder strong {
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .zoom-chip {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.64);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-body { padding: 22px; }
+
+    .card-body h3 {
+      font-size: 18px;
+      font-weight: 760;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Feature Strip */
+    .caps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cap-tile {
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cap-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .cap-tile h4 {
+      font-size: 15px;
+      font-weight: 740;
+      margin-bottom: 5px;
+    }
+
+    .cap-tile p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1.5px solid rgba(37, 99, 235, 0.45);
+      box-shadow: 0 24px 60px rgba(37, 99, 235, 0.16);
+      transform: translateY(-6px);
+    }
+
+    .pop-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 750;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .tier-name {
+      font-size: 19px;
+      font-weight: 780;
+      margin-bottom: 6px;
+    }
+
+    .tier-desc {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 18px;
+    }
+
+    .price {
+      font-size: 40px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .price span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+
+    .tier-list {
+      list-style: none;
+      margin: 20px 0 26px;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .tier-list li {
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .tier-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .license-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--subtle);
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.60);
+      border: 1px solid var(--border);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 36px 0 48px;
+      color: var(--subtle);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Lightbox & Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      position: relative;
+      width: min(1080px, 96vw);
+      max-height: 92vh;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0b1220;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.50);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-box img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      display: block;
+      background: #0f172a;
+    }
+
+    .modal-caption {
+      padding: 12px 18px;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .modal-video-wrap video,
+    .modal-video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .caps-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Primary Navigation">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="CrawlCast Studio" />
+        <span>CrawlCast Studio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#showcase">Showcase</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#pricing">Get License</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="credit-pill">
+          <span class="credit-dot"></span>
+          Crafted &amp; Developed by Pranav Goyal
+        </div>
+        <h1>Broadcast-grade batch video crawls, delivered effortlessly.</h1>
+        <p class="hero-sub">
+          Turn one master video and any Excel sheet into hundreds of visually lossless, personalized videos—hosted on Google Drive and dispatched via Gmail automatically.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">Choose Your Plan</a>
+          <button class="btn btn-glass" id="openHostedFilmBtn" type="button">▶ Watch Showcase Film</button>
+        </div>
+
+        <!-- Interactive Glass Video Showcase -->
+        <div class="showcase-shell" id="showcase">
+          <div class="video-stage">
+            <video id="heroVideo" src="assets/demo_showcase.mp4" autoplay muted loop playsinline preload="metadata"></video>
+
+            <div class="video-controls" id="heroVideoControls">
+              <div class="ctrl-group">
+                <button class="icon-btn" id="togglePlayBtn" type="button">❚❚ Pause</button>
+                <button class="icon-btn" id="toggleMuteBtn" type="button">🔇 Unmute</button>
+              </div>
+              <div class="ctrl-group">
+                <button class="icon-btn" id="openFullscreenVideoBtn" type="button">⛶ Fullscreen</button>
+              </div>
+            </div>
+
+            <!-- Graceful fallback when local assets/demo_showcase.mp4 is absent -->
+            <div class="video-fallback" id="videoFallback">
+              <button class="play-orb" id="fallbackPlayBtn" type="button" aria-label="Play CrawlCast Studio Showcase Film">▶</button>
+              <h3>CrawlCast Studio — 40s Product Showcase</h3>
+              <p>See the WYSIWYG crawl designer, lossless CRF 15 rendering, Excel formula builder, and automated Drive &amp; Gmail dispatch in action.</p>
+              <button class="btn btn-primary btn-sm" id="fallbackWatchBtn" type="button">Play Hosted Showcase Film</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Card Interactive UI Screenshot Gallery -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Studio Tour</span>
+          <h2>Precision tools built for zero-error production.</h2>
+          <p>Every workspace pairs Premiere-caliber control with an airy frosted-glass desktop experience on Windows 10 &amp; 11. Click any screen to zoom.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card">
+            <div class="shot-thumb" data-lightbox-idx="0" role="button" tabindex="0" aria-label="Zoom Broadcast Crawl Designer screenshot">
+              <img src="assets/ui_studio.png" alt="Broadcast Crawl Designer Workspace" onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');" />
+              <div class="shot-placeholder">
+                <strong>1. Broadcast Crawl Designer</strong>
+                <span>Drop assets/ui_studio.png here</span>
+              </div>
+              <span class="zoom-chip">Click to zoom</span>
+            </div>
+            <div class="card-body">
+              <h3>1. Broadcast Crawl Designer</h3>
+              <p>Place crawls below the frame or float them directly over video with opacity control, drag-to-crop framing, exact start/end timing, and 6 smooth motion modes.</p>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="shot-thumb" data-lightbox-idx="1" role="button" tabindex="0" aria-label="Zoom Smart Excel Batching screenshot">
+              <img src="assets/ui_datagrid.png" alt="Smart Excel Batching Workspace" onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');" />
+              <div class="shot-placeholder">
+                <strong>2. Smart Excel Batching</strong>
+                <span>Drop assets/ui_datagrid.png here</span>
+              </div>
+              <span class="zoom-chip">Click to zoom</span>
+            </div>
+            <div class="card-body">
+              <h3>2. Smart Excel Batching</h3>
+              <p>One-click sample Excel template, unlimited rows, email/ID validation, and clickable column pills that compose custom crawl formulas in seconds.</p>
+            </div>
+          </article>
+
+          <article class="glass-card">
+            <div class="shot-thumb" data-lightbox-idx="2" role="button" tabindex="0" aria-label="Zoom Zero-Miss Drive & Gmail Dispatch screenshot">
+              <img src="assets/ui_dispatch.png" alt="Zero-Miss Drive & Gmail Dispatch Workspace" onerror="this.style.display='none'; this.nextElementSibling.classList.add('active');" />
+              <div class="shot-placeholder">
+                <strong>3. Zero-Miss Drive &amp; Gmail Dispatch</strong>
+                <span>Drop assets/ui_dispatch.png here</span>
+              </div>
+              <span class="zoom-chip">Click to zoom</span>
+            </div>
+            <div class="card-body">
+              <h3>3. Zero-Miss Drive &amp; Gmail Dispatch</h3>
+              <p>A crash-proof SQLite state ledger tracks every render, Drive upload, and Gmail send—resuming interrupted runs with zero duplicates.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section style="padding-top: 12px;">
+      <div class="container">
+        <div class="caps-grid">
+          <div class="cap-tile">
+            <div class="cap-icon">🎞</div>
+            <h4>Visually Lossless CRF 15</h4>
+            <p>High@4.2 H.264 encoding, Lanczos scaling, untouched audio copy, and source color-metadata matching.</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-icon">Aa</div>
+            <h4>MS Word-Style Font Picker</h4>
+            <p>Preview real Windows typefaces directly in the dropdown with symbol fonts filtered out for zero broken boxes.</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-icon">🔐</div>
+            <h4>Email OTP + 1-PC Lock</h4>
+            <p>Verified Supabase Auth OTP activation with deterministic hardware locking and 48-hour offline grace.</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-icon">📐</div>
+            <h4>16:9 &amp; 9:16 Ready</h4>
+            <p>Handles horizontal broadcasts and vertical reels natively without distortion or unwanted cropping.</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-icon">☁</div>
+            <h4>Local-Only Google OAuth</h4>
+            <p>Connects straight from your PC to your Google Drive &amp; Gmail using strictly scoped <code>drive.file</code> and <code>gmail.send</code>.</p>
+          </div>
+          <div class="cap-tile">
+            <div class="cap-icon">⚡</div>
+            <h4>Crash-Proof Batch Resume</h4>
+            <p>Power cut or closed window? Reopen and resume from the exact recipient—never skip or double-email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Commercial Licensing</span>
+          <h2>Simple plans for studios &amp; agencies.</h2>
+          <p>Instant activation via Email OTP right after checkout. Your private Windows installer is delivered securely upon license confirmation.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card pricing-card">
+            <div class="tier-name">Monthly Pro</div>
+            <div class="tier-desc">Flexible access for short campaigns &amp; seasonal shoots.</div>
+            <div class="price">₹1,499<span> / month</span></div>
+            <ul class="tier-list">
+              <li>1 Windows workstation license</li>
+              <li>Unlimited batch Excel rows</li>
+              <li>Lossless CRF 15 &amp; CRF 18 exports</li>
+              <li>Google Drive &amp; Gmail automation</li>
+              <li>Email OTP security + 48h offline grace</li>
+            </ul>
+            <a class="btn btn-glass" data-plan="monthly" href="#pricing">Get Monthly Pro</a>
+          </article>
+
+          <article class="glass-card pricing-card featured">
+            <span class="pop-badge">Best Value</span>
+            <div class="tier-name">Yearly Pro</div>
+            <div class="tier-desc">Built for active production teams delivering every week.</div>
+            <div class="price">₹9,999<span> / year</span></div>
+            <ul class="tier-list">
+              <li>Everything in Monthly Pro</li>
+              <li>Save over 44% compared to monthly</li>
+              <li>Priority feature updates &amp; support</li>
+              <li>Free workstation transfer on request</li>
+              <li>All future crawl &amp; overlay presets</li>
+            </ul>
+            <a class="btn btn-primary" data-plan="yearly" href="#pricing">Get Yearly Pro</a>
+          </article>
+
+          <article class="glass-card pricing-card">
+            <div class="tier-name">Lifetime Studio</div>
+            <div class="tier-desc">One-time payment. Permanent commercial ownership.</div>
+            <div class="price">₹19,999<span> one-time</span></div>
+            <ul class="tier-list">
+              <li>Lifetime license for 1 workstation</li>
+              <li>No recurring renewal fees ever</li>
+              <li>Direct onboarding with Pranav Goyal</li>
+              <li>Priority device transfers anytime</li>
+              <li>Full future v1.x &amp; studio upgrades</li>
+            </ul>
+            <a class="btn btn-glass" data-plan="lifetime" href="#pricing">Get Lifetime Studio</a>
+          </article>
+        </div>
+
+        <p class="license-note">
+          <strong>Private Distribution:</strong> CrawlCast Studio is licensed commercial software. No public executable downloads are exposed on this website. After checkout, your authorized email is activated automatically and your private download link is sent directly to your inbox.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>CrawlCast Studio</strong> · Crafted &amp; Developed by <strong>Pranav Goyal</strong></div>
+      <div class="footer-links">
+        <a href="#showcase">Showcase</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Screenshots -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <div class="modal-box">
+      <button class="modal-close" id="closeLightboxBtn" type="button" aria-label="Close preview">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="modal-caption">
+        <span id="lightboxCaption"></span>
+        <div>
+          <button class="icon-btn" id="prevShotBtn" type="button">← Prev</button>
+          <button class="icon-btn" id="nextShotBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Video Showcase Modal (local MP4 or embedded hosted film) -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-label="Video Showcase">
+    <div class="modal-box">
+      <button class="modal-close" id="closeVideoModalBtn" type="button" aria-label="Close video">✕</button>
+      <div class="modal-video-wrap" id="modalVideoWrap"></div>
+      <div class="modal-caption">
+        <span>CrawlCast Studio — Official Showcase Film</span>
+        <span style="color:#94a3b8;">Crafted &amp; Developed by Pranav Goyal</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // CUSTOMIZE YOUR CHECKOUT LINKS HERE (Razorpay / Stripe / Gumroad URLs)
+    // =====================================================================
+    const CHECKOUT_LINKS = {
+      monthly:  "https://rzp.io/l/REPLACE_WITH_MONTHLY_LINK",
+      yearly:   "https://rzp.io/l/REPLACE_WITH_YEARLY_LINK",
+      lifetime: "https://rzp.io/l/REPLACE_WITH_LIFETIME_LINK",
+    };
+
+    // Hosted showcase video preview endpoint (embedded only inside modal, not bare text link)
+    const HOSTED_SHOWCASE_EMBED =
+      "https://drive.google.com/file/d/1u9GuCnuSwHr18VHXilYzuNY-mh2ftKho/preview";
+
+    // Wire pricing buttons cleanly
+    document.querySelectorAll("[data-plan]").forEach((btn) => {
+      const plan = btn.getAttribute("data-plan");
+      const url = CHECKOUT_LINKS[plan];
+      if (url && !url.includes("REPLACE_WITH")) {
+        btn.setAttribute("href", url);
+        btn.setAttribute("target", "_blank");
+        btn.setAttribute("rel", "noopener noreferrer");
+      } else {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          alert(
+            `Checkout link for "${plan.toUpperCase()}" isn't configured yet.\n\n` +
+            `Open commercial_launch/website/index.html and paste your Razorpay / Gumroad link into CHECKOUT_LINKS.${plan}.`
+          );
+        });
+      }
+    });
+
+    // Hero local MP4 player + graceful fallback to hosted showcase film
+    const heroVideo = document.getElementById("heroVideo");
+    const heroControls = document.getElementById("heroVideoControls");
+    const videoFallback = document.getElementById("videoFallback");
+    const togglePlayBtn = document.getElementById("togglePlayBtn");
+    const toggleMuteBtn = document.getElementById("toggleMuteBtn");
+    let localVideoReady = false;
+
+    function activateFallback() {
+      localVideoReady = false;
+      heroVideo.style.display = "none";
+      heroControls.style.display = "none";
+      videoFallback.classList.add("active");
+    }
+
+    heroVideo.addEventListener("loadeddata", () => {
+      localVideoReady = true;
+      heroVideo.style.display = "block";
+      heroControls.style.display = "flex";
+      videoFallback.classList.remove("active");
+    });
+
+    heroVideo.addEventListener("error", activateFallback);
+    setTimeout(() => {
+      if (!localVideoReady && heroVideo.readyState < 2) activateFallback();
+    }, 1800);
+
+    togglePlayBtn.addEventListener("click", () => {
+      if (heroVideo.paused) {
+        heroVideo.play();
+        togglePlayBtn.textContent = "❚❚ Pause";
+      } else {
+        heroVideo.pause();
+        togglePlayBtn.textContent = "▶ Play";
+      }
+    });
+
+    toggleMuteBtn.addEventListener("click", () => {
+      heroVideo.muted = !heroVideo.muted;
+      toggleMuteBtn.textContent = heroVideo.muted ? "🔇 Unmute" : "🔊 Mute";
+    });
+
+    // Fullscreen Video Modal
+    const videoModal = document.getElementById("videoModal");
+    const modalVideoWrap = document.getElementById("modalVideoWrap");
+
+    function openVideoModal(preferHosted = false) {
+      modalVideoWrap.innerHTML = "";
+      if (!preferHosted && localVideoReady) {
+        heroVideo.pause();
+        const v = document.createElement("video");
+        v.src = "assets/demo_showcase.mp4";
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        modalVideoWrap.appendChild(v);
+      } else {
+        const iframe = document.createElement("iframe");
+        iframe.src = HOSTED_SHOWCASE_EMBED;
+        iframe.allow = "autoplay; fullscreen";
+        iframe.allowFullscreen = true;
+        modalVideoWrap.appendChild(iframe);
+      }
+      videoModal.classList.add("open");
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.remove("open");
+      modalVideoWrap.innerHTML = "";
+      if (localVideoReady) {
+        heroVideo.play().catch(() => {});
+        togglePlayBtn.textContent = "❚❚ Pause";
+      }
+    }
+
+    document.getElementById("openFullscreenVideoBtn").addEventListener("click", () => openVideoModal(false));
+    document.getElementById("openHostedFilmBtn").addEventListener("click", () => openVideoModal(!localVideoReady));
+    document.getElementById("fallbackPlayBtn").addEventListener("click", () => openVideoModal(true));
+    document.getElementById("fallbackWatchBtn").addEventListener("click", () => openVideoModal(true));
+    document.getElementById("closeVideoModalBtn").addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", (e) => { if (e.target === videoModal) closeVideoModal(); });
+
+    // Lightbox Screenshot Gallery
+    const shots = [
+      { src: "assets/ui_studio.png",   title: "1. Broadcast Crawl Designer — Live Canvas, Crop & Lossless CRF 15" },
+      { src: "assets/ui_datagrid.png", title: "2. Smart Excel Batching — Unlimited Rows & Formula Builder" },
+      { src: "assets/ui_dispatch.png", title: "3. Zero-Miss Drive & Gmail Dispatch — Crash-Proof Resume Ledger" },
+    ];
+    let currentShot = 0;
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    function showShot(idx) {
+      currentShot = (idx + shots.length) % shots.length;
+      lightboxImg.src = shots[currentShot].src;
+      lightboxImg.alt = shots[currentShot].title;
+      lightboxCaption.textContent = shots[currentShot].title;
+      lightboxModal.classList.add("open");
+    }
+
+    function closeLightbox() { lightboxModal.classList.remove("open"); }
+
+    document.querySelectorAll("[data-lightbox-idx]").forEach((el) => {
+      const idx = Number(el.getAttribute("data-lightbox-idx"));
+      el.addEventListener("click", () => showShot(idx));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showShot(idx); }
+      });
+    });
+
+    document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
+    document.getElementById("prevShotBtn").addEventListener("click", () => showShot(currentShot - 1));
+    document.getElementById("nextShotBtn").addEventListener("click", () => showShot(currentShot + 1));
+    lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) closeLightbox(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeLightbox(); closeVideoModal(); }
+      if (lightboxModal.classList.contains("open")) {
+        if (e.key === "ArrowRight") showShot(currentShot + 1);
+        if (e.key === "ArrowLeft") showShot(currentShot - 1);
+      }
+    });
+  </script>
+</body>
+</html>
